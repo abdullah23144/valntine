@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قطرة الندى 💧</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+body {
+  font-family: 'Patrick Hand', cursive;
+  background-color: #fff0f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.book-container {
+  width: 650px;
+  height: 450px;
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  background-color: #fff;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.page.active {
+  display: block;
+}
+
+h1, h2, h3, p {
+  margin: 10px 0;
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: 28px;
+}
+
+h2 {
+  color: #ff4d6d;
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 20px;
+  color: #333;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.highlight {
+  color: red;
+  font-weight: bold;
+}
+
+.prescription {
+  border: 2px solid #aaa;
+  padding: 20px;
+  border-radius: 10px;
+  background: #fdfdf5;
+  text-align: right;
+  direction: rtl;
+  font-family: 'Arial', sans-serif;
+}
+
+.prescription h2 {
+  color: #444;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.prescription h3 {
+  color: #ff4d6d;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.controls {
+  margin-top: 20px;
+  text-align: center;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  background-color: #ff6f91;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* كتابة تلقائية */
+.typewriter p {
+  display: inline-block;
+  border-right: 2px solid #ff4d6d;
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+
+</style>
+</head>
+<body>
+
+<div class="book-container">
+
+  <!-- الغلاف -->
+  <div class="page active" id="page0">
+    <h1>قطرة الندى 💧</h1>
+    <p>
+      يا طب القلوب ودوائها<br>
+      بقربك تشفي الجراح فإنك طب إذا عجز الطبيب عن الدواء<br>
+      <span class="highlight">Nada ♥️</span>
+    </p>
+  </div>
+
+  <!-- صفحة 6 OCT 2025 -->
+  <div class="page" id="page1">
+    <h2>6 OCT 2025</h2>
+    <p>
+      اليوم اللى صالحتيني فيه.<br>
+      على صراحة بجد فرق معايا كده في نفسيتي ساعتها،<br>
+      واللي بقيت بعده أحسن زي الأول يوم.
+    </p>
+  </div>
+
+  <!-- صفحة 25 OCT 2025 -->
+  <div class="page" id="page2">
+    <h2>25 OCT 2025</h2>
+    <p>
+      ده أول يوم حسيت إنّي بجد فارق معاكي واداني أمل من تاني.
+    </p>
+  </div>
+
+  <!-- صفحة 3 NOV 2025 -->
+  <div class="page" id="page3">
+    <h2>3 NOV 2025</h2>
+    <p>
+      أول يوم كلمتني فيه. أحلى يوم ف حياتي ورجعت لي الروح من تاني والايام بعده كلها جنة.
+    </p>
+  </div>
+
+  <!-- صفحة الروشتة مع كتابة تلقائية -->
+  <div class="page" id="page4">
+    <div class="prescription typewriter">
+      <h2>Nada M Rashid</h2>
+      <h3>الروشتة 💌</h3>
+      <p id="text"></p>
+    </div>
+  </div>
+
+</div>
+
+<div class="controls">
+  <button onclick="nextPage()">صفحة تالية ➡️</button>
+</div>
+
+<script>
+const pages = document.querySelectorAll('.page');
+let currentPage = 0;
+
+function nextPage() {
+  if(currentPage < pages.length - 1){
+    pages[currentPage].classList.remove('active');
+    currentPage++;
+    pages[currentPage].classList.add('active');
+    if(currentPage === 4) {
+      typeWriter();
+    }
+  }
+}
+
+// النص اللي هيظهر كتابة تلقائية
+const text = `❤️ بحب كل شيء فيكي: حنيتك وتفهمك ووجودك في حد ذاته والجو الجميل اللي بتخلقيه وعيونك بحب أشوفهم ومفيكيش أي عيوب ولا عمري هفكر أدور، انتي كلك مميزات يا ندتي.\n
+💖  بحترم فيكي : انك بتحترميني وبتقدري غيرتي.\n
+💕 غيرتي عليك: بغير عليكي اني بحب ان محدش يختلط بيكي ويثق فيكي دايما يا حبيبيتي.\n
+🌟 امنيتي: وان شاء الله تكوني من نصيبي.`;
+
+let i = 0;
+function typeWriter() {
+  const el = document.getElementById("text");
+  el.innerHTML = "";
+  i = 0;
+  function type() {
+    if(i < text.length) {
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, 50); // سرعة الكتابة
+    }
+  }
+  type();
+}
+
+</script>
+
+</body>
+</html>
